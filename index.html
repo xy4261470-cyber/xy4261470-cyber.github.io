@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>专属自律 · 规培备考助手（演示）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn">☰</button>
+    <h1>专属自律 · 规培备考助手（演示）</h1>
+  </header>
+
+  <aside id="drawer" class="drawer">
+    <div class="drawer-header">
+      <h2>个人档案</h2>
+      <button id="closeDrawer" class="icon-btn">✕</button>
+    </div>
+    <section class="profile">
+      <p><strong>用户：</strong>示例用户</p>
+      <p><strong>长期目标：</strong>规培结业 / 技师 / 复旦学硕 / 雅思7分</p>
+    </section>
+    <section class="archive">
+      <h3>复盘仓库</h3>
+      <p>月度复盘、体态档案、导出入口</p>
+      <button id="exportBtn" class="btn">导出全部（示例）</button>
+    </section>
+  </aside>
+
+  <main>
+    <!-- 首页：仪表盘 -->
+    <section id="dashboard" class="page active">
+      <h2>首页 · 仪表盘</h2>
+      <div class="countdown-cards">
+        <div class="card"><h4>检验初级技师</h4><p>倒计时：120 天</p></div>
+        <div class="card warn"><h4>复旦考研（学硕）</h4><p>倒计时：80 天</p></div>
+        <div class="card"><h4>雅思目标 7 分</h4><p>倒计时：200 天</p></div>
+        <div class="card"><h4>规培结业考核</h4><p>倒计时：150 天</p></div>
+      </div>
+
+      <div class="weekly-tiles">
+        <h3>五维周度进度</h3>
+        <div class="tile-row">
+          <div class="tile">
+            <small>规培学习</small>
+            <div class="progress"><div style="width:60%"></div></div>
+            <p>已完成 3 天 / 本周目标 5 天</p>
+          </div>
+          <div class="tile">
+            <small>初级技师刷题</small>
+            <div class="progress"><div style="width:40%"></div></div>
+            <p>已完成 2 天 / 本周目标 5 天</p>
+          </div>
+          <div class="tile">
+            <small>考研复习</small>
+            <div class="progress"><div style="width:20%"></div></div>
+            <p>已完成 1 天 / 本周目标 4 天</p>
+          </div>
+        </div>
+        <div class="flex-row">
+          <div class="tile small">
+            <small>雅思训练</small>
+            <div class="progress"><div style="width:30%"></div></div>
+          </div>
+          <div class="tile small">
+            <small>体态矫正</small>
+            <div class="progress"><div style="width:80%"></div></div>
+          </div>
+        </div>
+        <div class="note">
+          <label><input type="checkbox" id="overloadMark"> 标记今天为「医院超负荷日」——不计入断签</label>
+        </div>
+      </div>
+
+      <div class="core-panel">
+        <h3>核心数据</h3>
+        <ul>
+          <li>本周各模块时长：技师 4h · 考研 2h · 雅思 1.5h · 规培 6h</li>
+          <li>最长连续坚持：14 天</li>
+          <li>本周徽章：银（已达 ≥4 天）</li>
+        </ul>
+      </div>
+
+      <div class="bottom-panels">
+        <div class="tip">
+          <h4>今日提示</h4>
+          <p>本周雅思完成率偏低，建议本周优先保证听力训练，减少高强度刷题。</p>
+        </div>
+        <div class="quote">
+          <h4>专属短句</h4>
+          <p>务实一点，稳住每一步。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日任务 -->
+    <section id="today" class="page">
+      <h2>今日任务</h2>
+      <div class="task-columns">
+        <div>
+          <h3>固定必做</h3>
+          <ul>
+            <li><label><input type="checkbox"> 检验技师刷题 + 错题整理</label></li>
+            <li><label><input type="checkbox"> 考研学习（西综/英语一）</label></li>
+            <li><label><input type="checkbox"> 雅思保持手感（听/读 二选一）</label></li>
+            <li><label><input type="checkbox"> 规培当日复盘记录</label></li>
+            <li><label><input type="checkbox"> 体态矫正训练 10min</label></li>
+          </ul>
+          <button id="reducedBtn" class="btn">今日减负模式（保留复盘 + 体态）</button>
+        </div>
+        <div>
+          <h3>弹性选做</h3>
+          <ul>
+            <li>考研大题背诵</li>
+            <li>雅思写作/口语输出练习</li>
+            <li>重温规培笔记</li>
+          </ul>
+          <h3>今日备注</h3>
+          <textarea id="todayNote" placeholder="记录加班/疲惫/心态波动（标记后不判定失败）"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专注计时 -->
+    <section id="focus" class="page">
+      <h2>专注计时</h2>
+      <div class="timer-card">
+        <label>分类：
+          <select id="focusCategory">
+            <option>检验技师刷题</option>
+            <option>考研复习</option>
+            <option>雅思学习</option>
+            <option>规培复盘</option>
+          </select>
+        </label>
+        <div class="timer-display"><span id="minutes">25</span>:<span id="seconds">00</span></div>
+        <div class="timer-controls">
+          <button id="startBtn" class="btn">开始</button>
+          <button id="stopBtn" class="btn outline">停止</button>
+        </div>
+        <p class="muted">计时结束自动归入对应模块时长；可保存被打断的片段。</p>
+      </div>
+    </section>
+
+    <!-- 备考中心 -->
+    <section id="study" class="page">
+      <h2>备考中心（检验技师 / 复旦学硕 / 雅思）</h2>
+      <div class="cards-row">
+        <div class="card large">
+          <h3>检验初级技师</h3>
+          <p>倒计时 · 今日刷题 · 薄弱章节标签 · 错题速记本</p>
+        </div>
+        <div class="card large">
+          <h3>复旦学硕（西综 + 英语）</h3>
+          <p>分科记录 · 月度小目标 · 错题速记</p>
+        </div>
+        <div class="card large">
+          <h3>雅思目标 7 分</h3>
+          <p>听/读/写/说 分项 · 模考曲线 · 薄弱项备忘</p>
+          <button class="btn">导出备考笔记（PDF）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 规培工作台 -->
+    <section id="workbench" class="page">
+      <h2>规培工作台</h2>
+      <ul>
+        <li>轮转进度 · 当前科室：检验科 · 出科考核提前 7 天提醒</li>
+        <li>临床技能登记本（涂片 / 镜检 / 仪器维护）</li>
+        <li>规培随身笔记（拍照支持）</li>
+        <li>每日小结与规培归档盒（结束科室一键归档）</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-target="dashboard" class="nav-btn active">首页</button>
+    <button data-target="today" class="nav-btn">今日</button>
+    <button data-target="focus" class="nav-btn">专注</button>
+    <button data-target="study" class="nav-btn">备考</button>
+    <button data-target="workbench" class="nav-btn">工作台</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
